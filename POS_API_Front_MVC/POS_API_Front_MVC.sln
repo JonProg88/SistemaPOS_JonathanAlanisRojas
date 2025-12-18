@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "POS_API_Front_MVC", "POS_API_Front_MVC.csproj", "{416EA37A-AA5C-410B-8E26-07BCB39CF623}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POS_Web_MVC", "..\POS_Web_MVC\POS_Web_MVC.csproj", "{EDEF6D7C-F922-4F2E-A5FB-076AFB9F1040}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{416EA37A-AA5C-410B-8E26-07BCB39CF623}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{416EA37A-AA5C-410B-8E26-07BCB39CF623}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{416EA37A-AA5C-410B-8E26-07BCB39CF623}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{416EA37A-AA5C-410B-8E26-07BCB39CF623}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDEF6D7C-F922-4F2E-A5FB-076AFB9F1040}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDEF6D7C-F922-4F2E-A5FB-076AFB9F1040}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDEF6D7C-F922-4F2E-A5FB-076AFB9F1040}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDEF6D7C-F922-4F2E-A5FB-076AFB9F1040}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D39FB805-9E67-442E-8281-CCE5A0EBC0A9}
+	EndGlobalSection
+EndGlobal

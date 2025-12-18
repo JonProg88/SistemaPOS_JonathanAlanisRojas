@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "POS";
+}
+
+<h2 class="mb-3">POS</h2>
+
+<div class="row">
+    <div class="col-md-6">
+
+        <input id="search" class="form-control mb-2" placeholder="Buscar producto..." />
+        <ul id="productos" class="list-group mb-3"></ul>
+    </div>
+
+    <div class="col-md-6">
+        <h5>Carrito</h5>
+        <ul id="carrito" class="list-group mb-2"></ul>
+
+        <div>
+            <strong>Total:</strong> $<span id="total">0.00</span>
+        </div>
+
+        <button class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#pagoModal">
+            <i class="bi bi-cash"></i> Cobrar
+        </button>
+    </div>
+</div>
+
+<!-- Modal de pago -->
+<div class="modal fade" id="pagoModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <select id="metodo" class="form-select mb-2">
+                    <option value="CASH">Efectivo</option>
+                    <option value="CARD">Tarjeta</option>
+                </select>
+
+                <input id="monto" class="form-control" placeholder="Monto" />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="pagar()">Pagar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alertas -->
+<div id="alertContainer" class="position-fixed top-0 end-0 p-3" style="z-index:1055"></div>
+
+<!-- Spinner -->
+<div id="spinner" class="d-none position-fixed top-50 start-50 translate-middle">
+    <div class="spinner-border text-primary" role="status"></div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/pos.js"></script>
+}

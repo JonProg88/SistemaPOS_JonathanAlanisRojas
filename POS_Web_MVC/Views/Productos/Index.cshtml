@@ -1,0 +1,87 @@
+﻿@model List<POS_Web_MVC.Models.ProductoVm>
+
+<h2>Productos</h2>
+
+@* <input class="form-control mb-2" placeholder="Buscar..." /> *@
+
+<form method="get">
+    <input name="search" class="form-control mb-2" placeholder="Buscar..." />
+</form>
+
+<button class="btn btn-success mb-2" onclick="openCreate()">
+    <i class="bi bi-plus"></i> Nuevo
+</button>
+
+<table class="table table-striped">
+    
+
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.SKU</td>
+                <td>@p.Nombre</td>
+                <td>$@p.Precio</td>
+                <td>
+                    <button class="btn btn-sm btn-primary" onclick="openEdit('@p.Id')">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-danger" onclick="confirmDelete('@p.Id')">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+
+
+
+</table>
+@* Modal de crear producto *@
+<div class="modal fade" id="productoModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="modalTitle">Producto</h5>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="id" />
+
+                <input id="sku" class="form-control mb-2" placeholder="SKU" />
+                <input id="nombre" class="form-control mb-2" placeholder="Nombre" />
+                <input id="precio" type="number" class="form-control mb-2" placeholder="Precio" />
+                <input id="stock" type="number" class="form-control mb-2" placeholder="Stock" />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-primary" onclick="save()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Alertas -->
+<div id="alertContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1055"></div>
+
+<!-- Spinner -->
+<div id="spinner" class="d-none position-fixed top-50 start-50 translate-middle">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/productos.js"></script>
+}

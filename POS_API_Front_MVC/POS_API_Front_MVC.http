@@ -1,0 +1,6 @@
+@POS_API_Front_MVC_HostAddress = http://localhost:5037
+
+GET {{POS_API_Front_MVC_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
