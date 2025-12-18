@@ -1,0 +1,126 @@
+
+---
+
+## 🗄️ SCRIPTS SQL – MiniPOSDB
+
+### 📌 Tabla: Productos
+
+```sql
+USE [MiniPOSDB]
+GO
+
+CREATE TABLE [dbo].[Productos](
+	[Id] UNIQUEIDENTIFIER NOT NULL,
+	[SKU] NVARCHAR(50) NOT NULL,
+	[Nombre] NVARCHAR(150) NOT NULL,
+	[Precio] DECIMAL(18,2) NOT NULL,
+	[Stock] INT NOT NULL,
+	[Activo] BIT NOT NULL,
+	CONSTRAINT PK_Productos PRIMARY KEY (Id)
+)
+GO
+
+ALTER TABLE [dbo].[Productos]
+ADD CONSTRAINT DF_Productos_Activo DEFAULT (1) FOR [Activo]
+GO
+
+ALTER TABLE [dbo].[Productos]
+ADD CONSTRAINT CK_Productos_Precio CHECK (Precio > 0)
+GO
+
+ALTER TABLE [dbo].[Productos]
+ADD CONSTRAINT CK_Productos_Stock CHECK (Stock >= 0)
+GO
+
+-- SKU ÚNICO
+CREATE UNIQUE INDEX UX_Productos_SKU
+ON Productos (SKU)
+GO
+
+
+
+USE [MiniPOSDB]
+GO
+
+CREATE TABLE [dbo].[Ventas](
+	[Id] UNIQUEIDENTIFIER NOT NULL,
+	[Folio] NVARCHAR(50) NOT NULL,
+	[Subtotal] DECIMAL(18,2) NOT NULL,
+	[Impuestos] DECIMAL(18,2) NOT NULL,
+	[Total] DECIMAL(18,2) NOT NULL,
+	[Estado] NVARCHAR(20) NOT NULL,
+	[Fecha] DATETIME2 NOT NULL,
+	CONSTRAINT PK_Ventas PRIMARY KEY (Id)
+)
+GO
+
+ALTER TABLE [dbo].[Ventas]
+ADD CONSTRAINT DF_Ventas_Fecha DEFAULT (SYSDATETIME()) FOR [Fecha]
+GO
+
+-- Folio ÚNICO
+CREATE UNIQUE INDEX UX_Ventas_Folio
+ON Ventas (Folio)
+GO
+
+
+
+USE [MiniPOSDB]
+GO
+
+CREATE TABLE [dbo].[VentaItems](
+	[Id] UNIQUEIDENTIFIER NOT NULL,
+	[VentaId] UNIQUEIDENTIFIER NOT NULL,
+	[ProductoId] UNIQUEIDENTIFIER NOT NULL,
+	[Cantidad] INT NOT NULL,
+	[PrecioUnitario] DECIMAL(18,2) NOT NULL,
+	[TotalLinea] DECIMAL(18,2) NOT NULL,
+	CONSTRAINT PK_VentaItems PRIMARY KEY (Id)
+)
+GO
+
+ALTER TABLE [dbo].[VentaItems]
+ADD CONSTRAINT FK_VentaItems_Ventas
+FOREIGN KEY (VentaId) REFERENCES Ventas(Id)
+GO
+
+ALTER TABLE [dbo].[VentaItems]
+ADD CONSTRAINT FK_VentaItems_Productos
+FOREIGN KEY (ProductoId) REFERENCES Productos(Id)
+GO
+
+ALTER TABLE [dbo].[VentaItems]
+ADD CONSTRAINT CK_VentaItems_Cantidad CHECK (Cantidad > 0)
+GO
+
+
+USE [MiniPOSDB]
+GO
+
+CREATE TABLE [dbo].[Pagos](
+	[Id] UNIQUEIDENTIFIER NOT NULL,
+	[VentaId] UNIQUEIDENTIFIER NOT NULL,
+	[Metodo] NVARCHAR(10) NOT NULL,
+	[Monto] DECIMAL(18,2) NOT NULL,
+	[Reference] NVARCHAR(100) NULL,
+	[Status] NVARCHAR(20) NOT NULL,
+	[AuthCode] NVARCHAR(50) NULL,
+	[Fecha] DATETIME2 NOT NULL,
+	CONSTRAINT PK_Pagos PRIMARY KEY (Id)
+)
+GO
+
+ALTER TABLE [dbo].[Pagos]
+ADD CONSTRAINT DF_Pagos_Fecha DEFAULT (SYSDATETIME()) FOR [Fecha]
+GO
+
+ALTER TABLE [dbo].[Pagos]
+ADD CONSTRAINT FK_Pagos_Ventas
+FOREIGN KEY (VentaId) REFERENCES Ventas(Id)
+GO
+
+ALTER TABLE [dbo].[Pagos]
+ADD CONSTRAINT CK_Pagos_Monto CHECK (Monto > 0)
+GO
+
+
